@@ -3,7 +3,14 @@ import logging
 import re
 from typing import Any, AsyncIterator, Dict, List, Optional, Type, TypeVar
 
-from groq import AsyncGroq, GroqError
+from groq import (
+    APIConnectionError,
+    APITimeoutError,
+    AsyncGroq,
+    AuthenticationError,
+    GroqError,
+    RateLimitError,
+)
 from pydantic import BaseModel, ValidationError
 
 from app.core.config import get_settings
@@ -61,6 +68,19 @@ class GroqClient:
             )
         return AsyncGroq(api_key=self.api_key, timeout=self.timeout)
 
+    def _map_groq_error(self, exc: GroqError) -> GroqServiceError:
+        """Map provider exceptions to safe user-facing errors without leaking secrets."""
+        logger.error("Groq API error (%s)", exc.__class__.__name__)
+        if isinstance(exc, AuthenticationError):
+            return GroqServiceError("AI provider authentication failed. Check server configuration.", status_code=503)
+        if isinstance(exc, RateLimitError):
+            return GroqServiceError("AI service is temporarily rate-limited. Please retry shortly.", status_code=429)
+        if isinstance(exc, APITimeoutError):
+            return GroqServiceError("AI request timed out. Please try again.", status_code=504)
+        if isinstance(exc, APIConnectionError):
+            return GroqServiceError("Unable to reach AI provider. Please try again.", status_code=502)
+        return GroqServiceError("AI service encountered an error processing your request.", status_code=502)
+
     async def complete_text(
         self,
         messages: List[Dict[str, str]],
@@ -79,8 +99,7 @@ class GroqClient:
             content = response.choices[0].message.content or ""
             return content.strip()
         except GroqError as exc:
-            logger.error("Groq API error: %s", exc.__class__.__name__)
-            raise GroqServiceError(f"Groq API request failed: {exc}", status_code=502) from exc
+            raise self._map_groq_error(exc) from exc
 
     async def complete_structured(
         self,
@@ -122,8 +141,7 @@ class GroqClient:
                 status_code=502,
             ) from exc
         except GroqError as exc:
-            logger.error("Groq structured API error: %s", exc.__class__.__name__)
-            raise GroqServiceError(f"Groq API request failed: {exc}", status_code=502) from exc
+            raise self._map_groq_error(exc) from exc
 
     async def stream_text(
         self,
@@ -146,8 +164,7 @@ class GroqClient:
                 if delta:
                     yield delta
         except GroqError as exc:
-            logger.error("Groq stream error: %s", exc.__class__.__name__)
-            raise GroqServiceError(f"Groq streaming failed: {exc}", status_code=502) from exc
+            raise self._map_groq_error(exc) from exc
 
 
 groq_client = GroqClient()

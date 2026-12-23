@@ -1,5 +1,6 @@
-export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"
+).replace(/\/+$/, "");
 
 const TOKEN_KEY = "writewise_token";
 
@@ -36,10 +37,15 @@ export async function apiRequest<T>(
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(`${API_BASE_URL}${path}`, {
-    ...options,
-    headers,
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE_URL}${path}`, {
+      ...options,
+      headers,
+    });
+  } catch {
+    throw new ApiError(0, "Unable to reach the WriteWise server. Please check your connection.");
+  }
 
   if (!res.ok) {
     let detail = `Request failed (${res.status})`;
@@ -222,14 +228,20 @@ export async function streamAgentChat(
   }
 ) {
   const token = getStoredToken();
-  const res = await fetch(`${API_BASE_URL}/api/agent/stream`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-    body: JSON.stringify(body),
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE_URL}/api/agent/stream`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    handlers.onError("Unable to reach the WriteWise server. Please check your connection.");
+    return;
+  }
 
   if (!res.ok || !res.body) {
     let detail = `Stream failed (${res.status})`;

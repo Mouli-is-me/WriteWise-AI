@@ -10,11 +10,11 @@ import {
   MessageSquare,
   Moon,
   Settings,
-  Sparkles,
   Sun,
   TrendingUp,
   X,
 } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/authStore";
@@ -40,9 +40,7 @@ export function AppShell() {
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex md:w-60 md:flex-col border-r border-border bg-card">
         <div className="flex h-14 items-center gap-2.5 px-4 border-b border-border">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Sparkles className="h-4 w-4" />
-          </div>
+          <BrandLogo className="h-8 w-8" />
           <div className="flex flex-col">
             <span className="text-sm font-semibold tracking-tight">WriteWise AI</span>
             <span className="text-[11px] text-muted-foreground">Communication Agent</span>
@@ -106,7 +104,7 @@ export function AppShell() {
           <aside className="relative z-10 flex w-64 flex-col bg-card border-r border-border">
             <div className="flex h-14 items-center justify-between px-4 border-b border-border">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4" />
+                <BrandLogo className="h-6 w-6" />
                 <span className="text-sm font-semibold">WriteWise AI</span>
               </div>
               <Button variant="ghost" size="icon" onClick={() => setMobileOpen(false)}>

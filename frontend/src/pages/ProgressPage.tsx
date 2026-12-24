@@ -107,7 +107,7 @@ export function ProgressPage() {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.common_mistakes}>
-                  <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
+                  <CartesianGrid strokeDasharray="1 5" strokeLinecap="round" opacity={0.35} />
                   <XAxis dataKey="category" tick={{ fontSize: 12 }} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                   <Tooltip />
@@ -131,7 +131,7 @@ export function ProgressPage() {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.activity_trend}>
-                  <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
+                  <CartesianGrid strokeDasharray="1 5" strokeLinecap="round" opacity={0.35} />
                   <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                   <Tooltip />

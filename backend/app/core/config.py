@@ -14,7 +14,7 @@ def normalize_database_url(url: str) -> str:
 
 
 class Settings(BaseSettings):
-    app_name: str = "WriteWise AI"
+    app_name: str = "Kishore-Mouli AI Assist"
     app_env: str = Field(
         default="development",
         validation_alias=AliasChoices("APP_ENV", "ENVIRONMENT"),

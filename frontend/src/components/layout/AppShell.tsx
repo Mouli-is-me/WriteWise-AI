@@ -42,7 +42,7 @@ export function AppShell() {
         <div className="flex h-14 items-center gap-2.5 px-4 border-b border-border">
           <BrandLogo className="h-8 w-8" />
           <div className="flex flex-col">
-            <span className="text-sm font-semibold tracking-tight">WriteWise AI</span>
+            <span className="text-sm font-semibold tracking-tight">Kishore-Mouli AI Assist</span>
             <span className="text-[11px] text-muted-foreground">Communication Agent</span>
           </div>
         </div>
@@ -105,7 +105,7 @@ export function AppShell() {
             <div className="flex h-14 items-center justify-between px-4 border-b border-border">
               <div className="flex items-center gap-2">
                 <BrandLogo className="h-6 w-6" />
-                <span className="text-sm font-semibold">WriteWise AI</span>
+                <span className="text-sm font-semibold">Kishore-Mouli AI Assist</span>
               </div>
               <Button variant="ghost" size="icon" onClick={() => setMobileOpen(false)}>
                 <X className="h-4 w-4" />
@@ -142,7 +142,7 @@ export function AppShell() {
           <Button variant="ghost" size="icon" onClick={() => setMobileOpen(true)}>
             <Menu className="h-5 w-5" />
           </Button>
-          <span className="text-sm font-semibold">WriteWise AI</span>
+          <span className="text-sm font-semibold">Kishore-Mouli AI Assist</span>
           <Button variant="ghost" size="icon" onClick={toggleTheme}>
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </Button>

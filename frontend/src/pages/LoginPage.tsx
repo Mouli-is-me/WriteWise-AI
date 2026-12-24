@@ -28,7 +28,7 @@ export function LoginPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-2 text-center">
           <BrandLogo className="mx-auto h-10 w-10" />
-          <CardTitle className="text-xl">Sign in to WriteWise AI</CardTitle>
+          <CardTitle className="text-xl">Sign in to Kishore-Mouli AI Assist</CardTitle>
           <CardDescription>
             Write Better. Speak Confidently. Communicate Intelligently.
           </CardDescription>
@@ -71,7 +71,7 @@ export function LoginPage() {
             </Button>
           </form>
           <p className="mt-4 text-center text-sm text-muted-foreground">
-            New to WriteWise AI?{" "}
+            New to Kishore-Mouli AI Assist?{" "}
             <Link to="/register" className="font-medium text-ring hover:underline">
               Create an account
             </Link>

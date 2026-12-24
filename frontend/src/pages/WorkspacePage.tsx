@@ -902,7 +902,7 @@ export function WorkspacePage() {
               <div className="space-y-3 pb-2">
                 {chatMessages.length === 0 && (
                   <p className="text-xs text-muted-foreground py-6 text-center">
-                    Ask the WriteWise agent to improve a paragraph, adjust tone, or explain an English rule.
+                    Ask Kishore-Mouli AI Assist to improve a paragraph, adjust tone, or explain an English rule.
                   </p>
                 )}
                 {chatMessages.map((m, idx) => (
@@ -929,7 +929,7 @@ export function WorkspacePage() {
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && handleSendAssistant()}
-                placeholder="Ask WriteWise..."
+                placeholder="Ask Kishore-Mouli AI Assist..."
                 className="text-xs"
               />
               <Button size="icon" onClick={handleSendAssistant} disabled={aiLoading || !chatInput.trim()}>

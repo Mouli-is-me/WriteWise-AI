@@ -160,7 +160,7 @@ export function HomePage() {
               <FileText className="h-8 w-8 text-muted-foreground mb-2" />
               <p className="text-sm font-medium">No documents yet</p>
               <p className="text-xs text-muted-foreground mt-1 mb-4">
-                Create your first document to start writing with WriteWise AI.
+                Create your first document to start writing with Kishore-Mouli AI Assist.
               </p>
               <Button size="sm" onClick={handleNewDocument}>
                 Create Document

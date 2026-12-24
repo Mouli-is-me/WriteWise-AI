@@ -29,7 +29,7 @@ export function RegisterPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-2 text-center">
           <BrandLogo className="mx-auto h-10 w-10" />
-          <CardTitle className="text-xl">Create your WriteWise account</CardTitle>
+          <CardTitle className="text-xl">Create your Kishore-Mouli AI Assist account</CardTitle>
           <CardDescription>
             Build stronger English writing and communication skills.
           </CardDescription>

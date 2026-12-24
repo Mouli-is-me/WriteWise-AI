@@ -57,7 +57,7 @@ export function SettingsPage() {
         <CardHeader>
           <CardTitle>Learning & Writing Preferences</CardTitle>
           <CardDescription>
-            WriteWise AI tailors explanations and suggestions to your preferences.
+            Kishore-Mouli AI Assist tailors explanations and suggestions to your preferences.
           </CardDescription>
         </CardHeader>
         <CardContent>

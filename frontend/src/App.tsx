@@ -18,7 +18,7 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
   if (!initialized) {
     return (
       <div className="flex h-screen items-center justify-center text-sm text-muted-foreground">
-        Loading WriteWise AI...
+        Loading Kishore-Mouli AI Assist...
       </div>
     );
   }
